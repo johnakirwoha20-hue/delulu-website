@@ -1,12 +1,12 @@
 const profiles = [
-  { name: "Amara", age: 22, district: "Kampala", university: "Makerere University", initials: "A", tag: "Books & brunch", bg: "linear-gradient(145deg, #f3ddd1, #e9b9a2)", avatar: "linear-gradient(145deg, #bd735e, #e6a180)" },
-  { name: "Nia", age: 21, district: "Kampala", university: "Kyambogo University", initials: "N", tag: "Live music", bg: "linear-gradient(145deg, #e4dce9, #c2b5d1)", avatar: "linear-gradient(145deg, #837393, #bba8c5)" },
-  { name: "Zuri", age: 23, district: "Wakiso", university: "Nkumba University", initials: "Z", tag: "Art & sunsets", bg: "linear-gradient(145deg, #e6e1ca, #cec897)", avatar: "linear-gradient(145deg, #8b8b5e, #c1b878)" },
-  { name: "Imani", age: 22, district: "Mbarara", university: "Mbarara University of Science and Technology", initials: "I", tag: "Coffee person", bg: "linear-gradient(145deg, #ead7d4, #d6b0ad)", avatar: "linear-gradient(145deg, #a56d68, #d79a91)" },
-  { name: "Asha", age: 24, district: "Jinja", university: "Busoga University", initials: "A", tag: "Weekend hikes", bg: "linear-gradient(145deg, #d6e3d8, #b2c9b8)", avatar: "linear-gradient(145deg, #678b72, #9fb99f)" },
-  { name: "Tendo", age: 21, district: "Kampala", university: "Victoria University", initials: "T", tag: "Food adventures", bg: "linear-gradient(145deg, #f0dfc8, #e4c29b)", avatar: "linear-gradient(145deg, #af815a, #d6a778)" },
-  { name: "Lulu", age: 23, district: "Gulu", university: "Gulu University", initials: "L", tag: "Dance & culture", bg: "linear-gradient(145deg, #e6d4df, #d0adc1)", avatar: "linear-gradient(145deg, #956d88, #c193ae)" },
-  { name: "Maya", age: 22, district: "Mbale", university: "Islamic University in Uganda", initials: "M", tag: "Nature lover", bg: "linear-gradient(145deg, #d8e2e8, #b4c8d3)", avatar: "linear-gradient(145deg, #668395, #96b1c0)" }
+  { name: "Amara", age: 22, district: "Kampala", university: "Makerere University", image: "assets/profiles/amara.jpg", tag: "Books & brunch", bg: "linear-gradient(145deg, #f3ddd1, #e9b9a2)" },
+  { name: "Nia", age: 21, district: "Kampala", university: "Kyambogo University", image: "assets/profiles/nia.jpg", tag: "Live music", bg: "linear-gradient(145deg, #e4dce9, #c2b5d1)" },
+  { name: "Zuri", age: 23, district: "Wakiso", university: "Nkumba University", image: "assets/profiles/zuri.jpg", tag: "Art & sunsets", bg: "linear-gradient(145deg, #e6e1ca, #cec897)" },
+  { name: "Imani", age: 22, district: "Mbarara", university: "Mbarara University of Science and Technology", image: "assets/profiles/imani.jpg", tag: "Coffee person", bg: "linear-gradient(145deg, #ead7d4, #d6b0ad)" },
+  { name: "Asha", age: 24, district: "Jinja", university: "Busoga University", image: "assets/profiles/asha.jpg", tag: "Weekend hikes", bg: "linear-gradient(145deg, #d6e3d8, #b2c9b8)" },
+  { name: "Tendo", age: 21, district: "Kampala", university: "Victoria University", image: "assets/profiles/tendo.jpg", tag: "Food adventures", bg: "linear-gradient(145deg, #f0dfc8, #e4c29b)" },
+  { name: "Lulu", age: 23, district: "Gulu", university: "Gulu University", image: "assets/profiles/lulu.jpg", tag: "Dance & culture", bg: "linear-gradient(145deg, #e6d4df, #d0adc1)" },
+  { name: "Maya", age: 22, district: "Mbale", university: "Islamic University in Uganda", image: "assets/profiles/maya.jpg", tag: "Nature lover", bg: "linear-gradient(145deg, #d8e2e8, #b4c8d3)" }
 ];
 
 const grid = document.querySelector("#profile-grid");
@@ -31,9 +31,9 @@ function createCard(profile) {
   const card = document.createElement("article");
   card.className = "profile-card";
   card.innerHTML = `
-    <div class="profile-visual" style="--profile-bg: ${profile.bg}; --avatar-bg: ${profile.avatar}">
+    <div class="profile-visual" style="--profile-bg: ${profile.bg}">
+      <img class="profile-photo" src="${profile.image}" alt="Stock photo used for a fictional sample profile" loading="lazy" decoding="async">
       <span class="profile-tag">${profile.tag}</span>
-      <span class="profile-avatar" aria-hidden="true">${profile.initials}</span>
     </div>
     <div class="profile-details">
       <div class="profile-topline"><h3 class="profile-name">${profile.name}</h3><span class="profile-age">${profile.age}</span></div>
